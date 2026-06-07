@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW — Sheer Driving Pleasure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--blue:#1c69d4;--dark:#0a0a0f;--mid:#111118;--surface:#16161e;--light:#e8e8e8;--muted:#888;--white:#fff;}
+body{background:var(--dark);color:var(--light);font-family:'Rajdhani',sans-serif;letter-spacing:0.3px;}
+
+nav{background:rgba(10,10,15,0.97);border-bottom:1px solid rgba(28,105,212,0.2);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:14px;}
+.bmw-emblem{width:44px;height:44px;border-radius:50%;border:2px solid #1c69d4;display:flex;align-items:center;justify-content:center;background:var(--dark);}
+.brand-name{font-size:13px;letter-spacing:4px;color:#aaa;text-transform:uppercase;font-weight:600;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{color:#aaa;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:color 0.2s;padding:4px 0;border-bottom:1px solid transparent;}
+.nav-links a:hover{color:#fff;border-bottom-color:var(--blue);}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:10px 24px;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;}
+
+.hero{background:var(--dark);min-height:520px;display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 32px;}
+.hero-bg-lines{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0.03;}
+.hero-content{position:relative;z-index:2;max-width:520px;}
+.hero-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:20px;font-weight:700;}
+.hero-title{font-size:72px;line-height:0.95;font-weight:700;color:#fff;margin-bottom:8px;text-transform:uppercase;}
+.hero-title span{color:var(--blue);}
+.hero-subtitle{font-family:'Crimson Text',serif;font-style:italic;font-size:22px;color:#666;margin-bottom:32px;line-height:1.4;}
+.hero-btns{display:flex;gap:16px;align-items:center;}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:14px 36px;font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;}
+.btn-ghost{background:none;color:#aaa;border:1px solid #333;padding:13px 36px;font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{color:#fff;border-color:#666;}
+.hero-car{position:absolute;right:0;top:50%;transform:translateY(-50%);width:520px;}
+
+.stats-bar{background:var(--surface);border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);padding:28px 32px;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{text-align:center;border-right:1px solid rgba(255,255,255,0.08);}
+.stat:last-child{border-right:none;}
+.stat-num{font-size:36px;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;}
+.stat-num span{font-size:18px;color:var(--blue);}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;font-weight:600;}
+
+.models-section{padding:64px 32px;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;}
+.section-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;font-weight:700;}
+.section-title{font-size:40px;font-weight:700;color:#fff;text-transform:uppercase;line-height:1;}
+.see-more{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;cursor:pointer;font-weight:700;}
+.see-more:hover{color:var(--blue);}
+
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.model-card{background:var(--surface);cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s;}
+.model-card:hover{background:#1a1a24;}
+.model-card:hover .card-cover{border-color:var(--blue);}
+.model-visual{height:180px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);}
+.model-visual-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:700;color:rgba(255,255,255,0.02);letter-spacing:-8px;font-family:'Rajdhani',sans-serif;}
+.model-body{padding:20px 24px;}
+.model-series{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;font-weight:700;}
+.model-name{font-size:22px;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:4px;}
+.model-tagline{font-size:13px;color:#555;font-family:'Crimson Text',serif;font-style:italic;margin-bottom:16px;}
+.model-specs{display:flex;gap:16px;margin-bottom:16px;}
+.spec{text-align:center;}
+.spec-val{font-size:18px;font-weight:700;color:#fff;}
+.spec-val small{font-size:11px;color:var(--blue);}
+.spec-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#444;font-weight:600;}
+.model-price{display:flex;align-items:center;justify-content:space-between;}
+.price{font-size:14px;color:#aaa;font-weight:600;letter-spacing:1px;}
+.price strong{color:#fff;font-size:18px;}
+.model-overlay{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);opacity:0;transition:opacity 0.3s;}
+.model-card:hover .model-overlay{opacity:1;}
+
+.featured{padding:0 32px 64px;}
+.featured-inner{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;min-height:400px;}
+.featured-left{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;}
+.featured-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(28,105,212,0.15);border:1px solid rgba(28,105,212,0.3);color:var(--blue);font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;padding:6px 16px;margin-bottom:24px;width:fit-content;}
+.featured-title{font-size:52px;font-weight:700;color:#fff;text-transform:uppercase;line-height:0.95;margin-bottom:16px;}
+.featured-desc{font-family:'Crimson Text',serif;font-size:18px;color:#666;line-height:1.6;margin-bottom:32px;}
+.featured-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);}
+.f-spec-val{font-size:28px;font-weight:700;color:#fff;line-height:1;}
+.f-spec-val span{font-size:14px;color:var(--blue);}
+.f-spec-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;font-weight:600;margin-top:4px;}
+.featured-right{background:#0d0d14;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.featured-car-text{position:absolute;font-size:200px;font-weight:700;color:rgba(28,105,212,0.04);letter-spacing:-20px;line-height:1;font-family:'Rajdhani',sans-serif;}
+
+.tech-section{padding:64px 32px;background:var(--mid);border-top:1px solid rgba(255,255,255,0.04);}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:40px;}
+.tech-card{background:var(--surface);padding:32px 24px;border-top:2px solid transparent;transition:border-color 0.3s,background 0.3s;cursor:pointer;}
+.tech-card:hover{border-top-color:var(--blue);background:#1a1a24;}
+.tech-icon{font-size:28px;color:var(--blue);margin-bottom:16px;}
+.tech-name{font-size:16px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.tech-desc{font-size:13px;color:#555;line-height:1.6;font-family:'Crimson Text',serif;font-style:italic;}
+
+.configurator{padding:64px 32px;background:var(--dark);}
+.config-inner{border:1px solid rgba(255,255,255,0.06);padding:48px;}
+.config-title{font-size:40px;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:8px;}
+.config-sub{font-family:'Crimson Text',serif;font-style:italic;font-size:18px;color:#555;margin-bottom:40px;}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.config-group{margin-bottom:0;}
+.config-group label{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#555;font-weight:700;margin-bottom:12px;}
+.color-options{display:flex;gap:10px;}
+.color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color 0.2s;}
+.color-dot.active,.color-dot:hover{border-color:#fff;}
+.model-options{display:flex;gap:2px;}
+.model-opt{flex:1;background:var(--surface);border:1px solid #222;color:#666;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:10px 4px;text-align:center;cursor:pointer;transition:all 0.2s;font-family:'Rajdhani',sans-serif;}
+.model-opt.active,.model-opt:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.config-price{margin-top:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;}
+.price-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#444;font-weight:700;margin-bottom:6px;}
+.price-value{font-size:36px;font-weight:700;color:#fff;}
+.price-value span{color:var(--blue);font-size:20px;}
+
+footer{background:#06060a;border-top:1px solid rgba(255,255,255,0.05);padding:40px 32px 24px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.footer-brand{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#555;margin-top:12px;line-height:1.8;}
+.footer-col-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#555;font-weight:700;margin-bottom:16px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:13px;color:#3a3a4a;text-decoration:none;transition:color 0.2s;font-weight:600;}
+.footer-links a:hover{color:#aaa;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;}
+.footer-copy{font-size:11px;color:#2a2a3a;letter-spacing:1px;font-weight:600;}
+.footer-badge{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:700;opacity:0.6;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="bmw-emblem">
+      <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" fill="none" stroke="#1c69d4" stroke-width="1.5"/>
+        <circle cx="18" cy="18" r="13" fill="none" stroke="#1c69d4" stroke-width="0.5"/>
+        <line x1="18" y1="1" x2="18" y2="35" stroke="#1c69d4" stroke-width="0.8"/>
+        <line x1="1" y1="18" x2="35" y2="18" stroke="#1c69d4" stroke-width="0.8"/>
+        <path d="M18 5 Q13 5 13 18 L18 18 Z" fill="#1c69d4"/>
+        <path d="M18 18 Q23 18 23 31 L18 31 Z" fill="#1c69d4"/>
+        <text x="10.5" y="15" font-family="Rajdhani,sans-serif" font-size="5" font-weight="700" fill="white">BMW</text>
+      </svg>
+    </div>
+    <div class="brand-name">Bayerische Motoren Werke</div>
+  </div>
+  <div class="nav-links">
+    <a href="#">Modellar</a>
+    <a href="#">M seriyasi</a>
+    <a href="#">Elektr</a>
+    <a href="#">Xizmatlar</a>
+    <a href="#">Haqida</a>
+  </div>
+  <button class="nav-cta">Test Drive</button>
+</nav>
+
+<div class="hero">
+  <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.03;" viewBox="0 0 1200 520" preserveAspectRatio="none">
+    <line x1="0" y1="130" x2="1200" y2="130" stroke="#1c69d4" stroke-width="1"/>
+    <line x1="0" y1="260" x2="1200" y2="260" stroke="#1c69d4" stroke-width="1"/>
+    <line x1="0" y1="390" x2="1200" y2="390" stroke="#1c69d4" stroke-width="1"/>
+    <line x1="300" y1="0" x2="300" y2="520" stroke="#1c69d4" stroke-width="1"/>
+    <line x1="600" y1="0" x2="600" y2="520" stroke="#1c69d4" stroke-width="1"/>
+    <line x1="900" y1="0" x2="900" y2="520" stroke="#1c69d4" stroke-width="1"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">2025 • Sheer Driving Pleasure</div>
+    <div class="hero-title">THE NEW<br><span>BMW</span><br>M5</div>
+    <p class="hero-subtitle">Kuch va elegantlikning mukammal uyg'unligi</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Hozir buyurtma</button>
+      <button class="btn-ghost">Batafsil</button>
+    </div>
+  </div>
+  <div class="hero-car">
+    <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="260" cy="220" rx="240" ry="12" fill="rgba(28,105,212,0.08)"/>
+      <path d="M60 180 Q80 160 120 155 L160 130 Q200 110 260 108 Q320 108 360 115 L400 130 Q430 140 450 155 Q480 165 490 180 L500 195 Q505 205 500 210 L60 210 Q50 205 55 195 Z" fill="#1a1a28" stroke="#1c69d4" stroke-width="1.2"/>
+      <path d="M150 155 L165 115 Q175 100 200 95 L320 95 Q345 100 355 115 L370 155 Z" fill="#0d0d1a" stroke="#1c69d4" stroke-width="0.8"/>
+      <path d="M165 115 L175 98 L200 95 L305 95 L330 98 L355 115 Z" fill="rgba(28,105,212,0.15)" stroke="#1c69d4" stroke-width="0.5"/>
+      <path d="M170 138 L178 110 L215 107 L275 107 L275 138 Z" fill="rgba(100,160,255,0.1)" stroke="#1c69d4" stroke-width="0.5"/>
+      <path d="M285 138 L285 107 L325 107 L352 112 L358 138 Z" fill="rgba(100,160,255,0.08)" stroke="#1c69d4" stroke-width="0.5"/>
+      <circle cx="150" cy="205" r="28" fill="#0a0a12" stroke="#1c69d4" stroke-width="2"/>
+      <circle cx="150" cy="205" r="20" fill="#111120" stroke="#1c69d4" stroke-width="1"/>
+      <circle cx="150" cy="205" r="10" fill="#1c69d4" opacity="0.6"/>
+      <circle cx="380" cy="205" r="28" fill="#0a0a12" stroke="#1c69d4" stroke-width="2"/>
+      <circle cx="380" cy="205" r="20" fill="#111120" stroke="#1c69d4" stroke-width="1"/>
+      <circle cx="380" cy="205" r="10" fill="#1c69d4" opacity="0.6"/>
+      <path d="M60 180 L85 180" stroke="#1c69d4" stroke-width="1.5"/>
+      <circle cx="75" cy="178" r="4" fill="#1c69d4" opacity="0.8"/>
+      <path d="M460 175 L490 178" stroke="#ff4444" stroke-width="1.5"/>
+      <circle cx="480" cy="177" r="4" fill="#ff4444" opacity="0.8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">727<span>hp</span></div><div class="stat-label">Quvvat</div></div>
+  <div class="stat"><div class="stat-num">3.4<span>s</span></div><div class="stat-label">0–100 km/h</div></div>
+  <div class="stat"><div class="stat-num">305<span>+</span></div><div class="stat-label">Max tezlik</div></div>
+  <div class="stat"><div class="stat-num">100<span>yil</span></div><div class="stat-label">Tajriba</div></div>
+</div>
+
+<div class="models-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">BMW Kolleksiyasi</div>
+      <div class="section-title">Modellarni<br>tanlang</div>
+    </div>
+    <div class="see-more">Barcha modellar →</div>
+  </div>
+  <div class="models-grid">
+    <div class="model-card">
+      <div class="model-visual">
+        <div class="model-visual-bg">3</div>
+        <svg width="80" height="50" viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="44" rx="36" ry="3" fill="rgba(28,105,212,0.1)"/>
+          <path d="M10 35 Q15 28 25 26 L30 18 Q36 12 48 12 Q58 12 62 18 L67 26 Q72 30 74 35 L75 40 L8 40 Z" fill="#1a1a28" stroke="#1c69d4" stroke-width="0.8"/>
+          <path d="M30 26 L33 14 Q38 10 48 10 L58 14 L62 26 Z" fill="rgba(28,105,212,0.12)" stroke="#1c69d4" stroke-width="0.5"/>
+          <circle cx="22" cy="39" r="7" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.2"/>
+          <circle cx="22" cy="39" r="3.5" fill="#1c69d4" opacity="0.5"/>
+          <circle cx="60" cy="39" r="7" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.2"/>
+          <circle cx="60" cy="39" r="3.5" fill="#1c69d4" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-series">3 Seriya</div>
+        <div class="model-name">BMW 330i</div>
+        <div class="model-tagline">Sport sedan, mukammal balansi</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">258<small>hp</small></div><div class="spec-label">Quvvat</div></div>
+          <div class="spec"><div class="spec-val">5.8<small>s</small></div><div class="spec-label">0-100</div></div>
+          <div class="spec"><div class="spec-val">250<small>+</small></div><div class="spec-label">km/h</div></div>
+        </div>
+        <div class="model-price"><div class="price">dan <strong>$43,700</strong></div><span style="color:var(--blue);font-size:18px;">→</span></div>
+      </div>
+      <div class="model-overlay"></div>
+    </div>
+    <div class="model-card">
+      <div class="model-visual">
+        <div class="model-visual-bg">5</div>
+        <svg width="80" height="50" viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="44" rx="36" ry="3" fill="rgba(28,105,212,0.1)"/>
+          <path d="M8 36 Q14 27 26 24 L31 15 Q37 9 46 9 Q57 9 62 16 L68 26 Q73 30 75 36 L76 41 L7 41 Z" fill="#1a1a28" stroke="#1c69d4" stroke-width="0.8"/>
+          <path d="M31 24 L34 12 Q39 8 46 8 L58 13 L63 24 Z" fill="rgba(28,105,212,0.12)" stroke="#1c69d4" stroke-width="0.5"/>
+          <circle cx="21" cy="40" r="7" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.2"/>
+          <circle cx="21" cy="40" r="3.5" fill="#1c69d4" opacity="0.5"/>
+          <circle cx="61" cy="40" r="7" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.2"/>
+          <circle cx="61" cy="40" r="3.5" fill="#1c69d4" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-series">5 Seriya</div>
+        <div class="model-name">BMW 530i</div>
+        <div class="model-tagline">Biznes klassning yangi tarifasi</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">333<small>hp</small></div><div class="spec-label">Quvvat</div></div>
+          <div class="spec"><div class="spec-val">5.0<small>s</small></div><div class="spec-label">0-100</div></div>
+          <div class="spec"><div class="spec-val">250<small>+</small></div><div class="spec-label">km/h</div></div>
+        </div>
+        <div class="model-price"><div class="price">dan <strong>$57,400</strong></div><span style="color:var(--blue);font-size:18px;">→</span></div>
+      </div>
+      <div class="model-overlay"></div>
+    </div>
+    <div class="model-card">
+      <div class="model-visual">
+        <div class="model-visual-bg">M</div>
+        <svg width="80" height="50" viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="44" rx="36" ry="3" fill="rgba(28,105,212,0.1)"/>
+          <path d="M6 37 Q13 26 27 22 L34 13 Q40 7 48 7 Q58 7 64 14 L70 24 Q75 30 77 37 L78 42 L5 42 Z" fill="#1a1a28" stroke="#1c69d4" stroke-width="0.8"/>
+          <path d="M34 22 L37 10 Q41 6 48 6 L60 11 L65 22 Z" fill="rgba(28,105,212,0.18)" stroke="#1c69d4" stroke-width="0.7"/>
+          <circle cx="19" cy="40" r="8" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.5"/>
+          <circle cx="19" cy="40" r="4" fill="#1c69d4" opacity="0.7"/>
+          <circle cx="62" cy="40" r="8" fill="#0d0d1a" stroke="#1c69d4" stroke-width="1.5"/>
+          <circle cx="62" cy="40" r="4" fill="#1c69d4" opacity="0.7"/>
+          <rect x="4" y="34" width="12" height="4" rx="1" fill="#1c69d4" opacity="0.6"/>
+          <rect x="66" y="33" width="12" height="4" rx="1" fill="#ff4444" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-series" style="color:#e63946;">M Seriya</div>
+        <div class="model-name">BMW M4</div>
+        <div class="model-tagline">Treklarda tug'ilgan, yo'llarda hukmron</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">510<small>hp</small></div><div class="spec-label">Quvvat</div></div>
+          <div class="spec"><div class="spec-val">3.9<small>s</small></div><div class="spec-label">0-100</div></div>
+          <div class="spec"><div class="spec-val">290<small>+</small></div><div class="spec-label">km/h</div></div>
+        </div>
+        <div class="model-price"><div class="price">dan <strong>$74,900</strong></div><span style="color:#e63946;font-size:18px;">→</span></div>
+      </div>
+      <div class="model-overlay" style="background:#e63946;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="featured">
+  <div class="featured-inner">
+    <div class="featured-left">
+      <span class="featured-tag">⚡ Elektr kelajak</span>
+      <div class="featured-title">BMW<br>iX M60</div>
+      <p class="featured-desc">Barcha elektr SAV. 610 ot kuchi, M xDrive to'liq yuritma, 566 km quvur quvvati. Haydash zavqi yangi davrga kirdi.</p>
+      <div class="featured-specs">
+        <div><div class="f-spec-val">610<span>hp</span></div><div class="f-spec-label">Umumiy quvvat</div></div>
+        <div><div class="f-spec-val">3.8<span>s</span></div><div class="f-spec-label">0–100 km/h</div></div>
+        <div><div class="f-spec-val">566<span>km</span></div><div class="f-spec-label">Quvur quvvati</div></div>
+      </div>
+      <button class="btn-primary" style="width:fit-content;">Ko'proq ma'lumot</button>
+    </div>
+    <div class="featured-right">
+      <div class="featured-car-text">iX</div>
+      <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="280" style="position:relative;z-index:1;">
+        <ellipse cx="140" cy="140" rx="128" ry="8" fill="rgba(28,105,212,0.12)"/>
+        <path d="M24 118 Q35 96 68 88 L88 56 Q102 38 130 34 Q158 34 176 44 L210 68 Q234 82 248 100 Q258 112 260 120 L262 130 L22 130 Z" fill="#12121e" stroke="#1c69d4" stroke-width="1.2"/>
+        <path d="M88 88 L96 52 Q108 34 134 30 L164 30 Q182 36 196 50 L208 88 Z" fill="rgba(28,105,212,0.12)" stroke="#1c69d4" stroke-width="0.8"/>
+        <circle cx="64" cy="126" r="22" fill="#0a0a12" stroke="#1c69d4" stroke-width="2"/>
+        <circle cx="64" cy="126" r="14" fill="#111" stroke="#1c69d4" stroke-width="1"/>
+        <circle cx="64" cy="126" r="6" fill="#1c69d4" opacity="0.5"/>
+        <circle cx="220" cy="126" r="22" fill="#0a0a12" stroke="#1c69d4" stroke-width="2"/>
+        <circle cx="220" cy="126" r="14" fill="#111" stroke="#1c69d4" stroke-width="1"/>
+        <circle cx="220" cy="126" r="6" fill="#1c69d4" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="tech-section">
+  <div class="section-eyebrow">Texnologiya</div>
+  <div class="section-title">BMW Innovatsiyalari</div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-icon">🖥</div>
+      <div class="tech-name">BMW iDrive 9</div>
+      <div class="tech-desc">Yangi avlod infoteyment tizimi, AI yordamchisi bilan</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🛡</div>
+      <div class="tech-name">xDrive AWD</div>
+      <div class="tech-desc">Barcha ob-havo sharoitida mukammal nazorat</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🏎</div>
+      <div class="tech-name">M Sport Paketi</div>
+      <div class="tech-desc">Sport to'xtatish tizimi va adaptiv to'xtatgichlar</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🌿</div>
+      <div class="tech-name">EfficientDynamics</div>
+      <div class="tech-desc">Tezlikni oshirish energiyasini qayta tiklash</div>
+    </div>
+  </div>
+</div>
+
+<div class="configurator">
+  <div class="config-inner">
+    <div class="config-title">Moslashtiring</div>
+    <p class="config-sub">O'z BMW'ingizni yarating — rangdan to jihozgacha</p>
+    <div class="config-grid">
+      <div>
+        <div class="config-group">
+          <label>Model tanlash</label>
+          <div class="model-options">
+            <div class="model-opt active" onclick="selectOpt(this)">M3</div>
+            <div class="model-opt" onclick="selectOpt(this)">M4</div>
+            <div class="model-opt" onclick="selectOpt(this)">M5</div>
+            <div class="model-opt" onclick="selectOpt(this)">M8</div>
+          </div>
+        </div>
+        <div class="config-group" style="margin-top:24px;">
+          <label>Rang</label>
+          <div class="color-options">
+            <div class="color-dot active" style="background:#1a1a28;" onclick="selectColor(this)" title="Carbon Black"></div>
+            <div class="color-dot" style="background:#c8d0d8;" onclick="selectColor(this)" title="Alpine White"></div>
+            <div class="color-dot" style="background:#1c69d4;" onclick="selectColor(this)" title="Portimao Blue"></div>
+            <div class="color-dot" style="background:#7a7a7a;" onclick="selectColor(this)" title="Brands Hatch Grey"></div>
+            <div class="color-dot" style="background:#8b0000;" onclick="selectColor(this)" title="Imola Red"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="config-group">
+          <label>Paket</label>
+          <div class="model-options">
+            <div class="model-opt active" onclick="selectOpt(this)">Standart</div>
+            <div class="model-opt" onclick="selectOpt(this)">M Sport</div>
+            <div class="model-opt" onclick="selectOpt(this)">Competition</div>
+          </div>
+        </div>
+        <div class="config-group" style="margin-top:24px;">
+          <label>Uzatmalar qutisi</label>
+          <div class="model-options">
+            <div class="model-opt active" onclick="selectOpt(this)">M Steptronic</div>
+            <div class="model-opt" onclick="selectOpt(this)">6-pog'ona</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="config-price">
+      <div>
+        <div class="price-label">Taxminiy narx</div>
+        <div class="price-value">$74,<span>900</span></div>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <button class="btn-ghost">Saqlash</button>
+        <button class="btn-primary">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="font-size:22px;font-weight:700;color:#fff;letter-spacing:2px;font-family:'Rajdhani',sans-serif;">BMW</div>
+      <div class="footer-brand">Bayerische Motoren Werke AG<br>Munich, Germany<br>© 2025 BMW Group</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Modellar</div>
+      <div class="footer-links">
+        <a href="#">1 Seriya</a>
+        <a href="#">3 Seriya</a>
+        <a href="#">5 Seriya</a>
+        <a href="#">7 Seriya</a>
+        <a href="#">M Seriya</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Xizmatlar</div>
+      <div class="footer-links">
+        <a href="#">Test Drive</a>
+        <a href="#">Konfigurator</a>
+        <a href="#">Finanslashtirish</a>
+        <a href="#">Servis</a>
+        <a href="#">Aksessuarlar</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Kompaniya</div>
+      <div class="footer-links">
+        <a href="#">Haqimizda</a>
+        <a href="#">Yangiliklar</a>
+        <a href="#">Karyera</a>
+        <a href="#">Kontakt</a>
+        <a href="#">Dilerlar</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 BMW Group. Barcha huquqlar himoyalangan.</div>
+    <div class="footer-badge">Sheer Driving Pleasure</div>
+  </div>
+</footer>
+
+<script>
+function selectOpt(el){
+  el.closest('.model-options').querySelectorAll('.model-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectColor(el){
+  el.closest('.color-options').querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
